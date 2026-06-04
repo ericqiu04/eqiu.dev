@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://eqiu.dev/sitemap.xml
+
+# Disallow crawling of API routes
+Disallow: /api/
+
+# Allow resume PDF
+Allow: /Eric_Qiu_Resume.pdf

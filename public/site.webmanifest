@@ -1,0 +1,25 @@
+{
+  "name": "Eric Qiu - Software Engineer Portfolio",
+  "short_name": "Eric Qiu",
+  "description": "Computer Engineering student at University of Waterloo. Full-stack engineering and mobile development portfolio.",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/2232688.ico",
+      "sizes": "114x114",
+      "type": "image/x-icon"
+    }
+  ],
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "start_url": "/",
+  "lang": "en-US",
+  "dir": "ltr"
+}
