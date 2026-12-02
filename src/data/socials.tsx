@@ -1,28 +1,31 @@
-import { FaLinkedinIn } from "react-icons/fa";
-import { TbBrandGithub } from "react-icons/tb";
-import { FiMail } from "react-icons/fi";
-import { HiDocumentText } from "react-icons/hi2";
+import { FiMail, FiLinkedin, FiGithub, FiFileText } from "react-icons/fi";
+
+export const EMAIL = "eqiu@uwaterloo.ca";
 
 export const socials = [
     {
-        href: "mailto:eqiu@uwaterloo.ca",
-        icon: <FiMail size={20} />,
+        href: `mailto:${EMAIL}`,
+        icon: <FiMail size={16} className="icon" />,
         label: "Email",
+        detail: EMAIL,
     },
     {
         href: "https://www.linkedin.com/in/eqiu/",
-        icon: <FaLinkedinIn size={20} />,
+        icon: <FiLinkedin size={16} className="icon" />,
         label: "LinkedIn",
+        detail: "in/eqiu",
     },
     {
         href: "https://www.github.com/ericqiu04",
-        icon: <TbBrandGithub size={20} />,
+        icon: <FiGithub size={16} className="icon" />,
         label: "GitHub",
+        detail: "ericqiu04",
     },
     {
         href: "/Eric_Qiu_Resume.pdf",
-        icon: <HiDocumentText size={20} />,
+        icon: <FiFileText size={16} className="icon" />,
         label: "Resume",
+        detail: "PDF",
     },
 ];
 

@@ -14,6 +14,7 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
     const [theme, setTheme] = useState<Theme>("dark");
+    const [loaded, setLoaded] = useState(false);
 
     // Load saved preference on mount
     useEffect(() => {
@@ -23,13 +24,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
             setTheme("light");
         }
+        setLoaded(true);
     }, []);
 
     // Apply class to <html> and persist
     useEffect(() => {
         document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
-    }, [theme]);
+        if (loaded) localStorage.setItem("theme", theme);
+    }, [theme, loaded]);
 
     const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 

@@ -1,66 +1,67 @@
 import Image from "next/image";
 import profileImg from "@/pages/msc/IMG_2117_3.jpg";
-import { socials } from "@/data/socials";
+import { EMAIL } from "@/data/socials";
+import { FiArrowUpRight } from "react-icons/fi";
 
 export default function Hero() {
     return (
-        <section className="min-h-screen flex items-center justify-center px-6 pt-20">
-            <div className="max-w-6xl w-full mx-auto flex flex-col-reverse md:flex-row items-center gap-12 md:gap-20">
-                {/* Text */}
-                <div className="flex-1 text-center md:text-left stagger">
-                    <p className="text-muted text-sm mb-2 uppercase tracking-widest animate-fade-in-up opacity-0">
-                        Welcome to my corner of the internet
+        <section className="min-h-[100svh] flex items-center px-6 pt-24 pb-16 md:pt-16 md:pb-0">
+            <div className="max-w-5xl w-full mx-auto grid gap-12 md:grid-cols-[1fr_auto] md:gap-16 items-center">
+                <div className="rise">
+                    <p className="font-mono text-xs leading-4 text-fg-3 mb-6">
+                        ~/uwaterloo/computer-engineering
                     </p>
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up opacity-0">
-                        Hey, I&apos;m{" "}
-                        <span className="gradient-text">Eric Qiu</span>
+                    <h1 className="text-[40px] leading-[1.05] md:text-[64px] font-medium tracking-[-0.03em] text-fg">
+                        Eric Qiu
                     </h1>
-                    <p className="text-lg text-muted max-w-lg mb-8 animate-fade-in-up opacity-0">
+                    <p className="mt-6 text-lg leading-7 md:text-xl md:leading-[30px] text-fg-2 max-w-[36rem]">
                         Computer Engineering student at the{" "}
                         <a
                             href="https://uwaterloo.ca/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium"
+                            className="text-fg hover:text-accent-ink transition-colors duration-150"
                         >
                             University of Waterloo
                         </a>
-                        . Passionate about full-stack engineering &amp; mobile development.
+                        , working part-time on Finance Automation at Carta. I build
+                        full-stack and mobile software.
                     </p>
-
-                    {/* Social icons */}
-                    <div className="flex gap-3 justify-center md:justify-start animate-fade-in-up opacity-0">
-                        {socials.map((s) => (
-                            <a
-                                key={s.label}
-                                href={s.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="social-btn"
-                                aria-label={s.label}
-                            >
-                                {s.icon}
-                            </a>
-                        ))}
+                    <div className="mt-10 flex flex-wrap gap-3">
+                        <a href={`mailto:${EMAIL}`} className="btn btn-primary">
+                            Email me
+                        </a>
+                        <a
+                            href="/Eric_Qiu_Resume.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-secondary"
+                        >
+                            Resume <FiArrowUpRight size={16} className="icon text-fg-3" />
+                        </a>
                     </div>
                 </div>
 
-                {/* Photo */}
-                <div
-                    className="flex-shrink-0 animate-fade-in opacity-0"
-                    style={{ animationDelay: "0.3s" }}
-                >
-                    <div className="glow-ring rounded-full">
+                <figure className="rise w-full max-w-[320px] md:w-[360px] md:max-w-none">
+                    <div className="rounded-2xl bg-surface p-2 shadow-[inset_0_0_0_1px_var(--line)]">
                         <Image
                             src={profileImg}
-                            alt="Eric Qiu"
-                            width={280}
-                            height={280}
-                            className="rounded-full object-cover border-4 border-[var(--bg-secondary)]"
+                            alt="Eric Qiu sitting at a table, smiling at the camera"
+                            width={344}
+                            height={344}
+                            sizes="(min-width: 768px) 344px, 304px"
+                            className="w-full h-auto aspect-square rounded-lg object-cover"
                             priority
                         />
                     </div>
-                </div>
+                    <figcaption className="mt-3 px-2 flex items-center justify-between font-mono text-xs leading-4 text-fg-3">
+                        <span>Waterloo, ON</span>
+                        <span className="inline-flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden />
+                            At Carta
+                        </span>
+                    </figcaption>
+                </figure>
             </div>
         </section>
     );

@@ -1,59 +1,95 @@
-import { experiences } from "@/data/experiences";
+import { experiences, Experience } from "@/data/experiences";
 import SectionHeading from "./SectionHeading";
+
+function Figure({ figure }: { figure: NonNullable<Experience["figure"]> }) {
+    return (
+        <div className="flex items-baseline gap-3 md:block md:text-right">
+            <p className="text-[32px] leading-none font-medium tabular-nums tracking-[-0.02em] text-fg">
+                {figure.value}
+            </p>
+            <p className="text-[13px] leading-5 text-fg-3 md:mt-2 md:max-w-[140px] md:ml-auto">
+                {figure.label}
+            </p>
+        </div>
+    );
+}
+
+function Stints({ stints }: { stints: NonNullable<Experience["stints"]> }) {
+    return (
+        <ol className="rounded-xl bg-surface shadow-[inset_0_0_0_1px_var(--line)] divide-y divide-[var(--line)]">
+            {stints.map((s) => (
+                <li key={s.label + s.when} className="h-10 px-4 flex items-center justify-between gap-4 text-sm">
+                    <span className="inline-flex items-center gap-2 text-fg-2">
+                        <span
+                            className={`w-1.5 h-1.5 rounded-full ${s.current ? "bg-accent" : "bg-fg-3 opacity-50"}`}
+                            aria-hidden
+                        />
+                        {s.label}
+                    </span>
+                    <span className={`font-mono text-xs tabular-nums ${s.current ? "text-accent-ink" : "text-fg-3"}`}>
+                        {s.when}
+                    </span>
+                </li>
+            ))}
+        </ol>
+    );
+}
 
 export default function ExperienceTimeline() {
     return (
-        <section id="experience" className="py-24 px-6">
-            <div className="max-w-5xl mx-auto">
-                <SectionHeading title="Experience" />
-
-                <div className="timeline-container mt-16">
-                    <div className="timeline-line" aria-hidden />
-
-                    {experiences.map((exp, i) => {
-                        const isLeft = i % 2 === 0;
-
-                        return (
-                            <div key={exp.company} className="relative mb-16 last:mb-0">
-                                {/* Dot */}
-                                <div className="timeline-dot" />
-
-                                {/* Card */}
-                                <div
-                                    className={`timeline-card glass-card p-6 ${isLeft ? "left" : "right"
-                                        }`}
-                                >
-                                    {/* Company name */}
-                                    <h3 className="font-heading text-2xl font-bold text-[var(--text-primary)]">
-                                        {exp.company}
-                                    </h3>
-
-                                    {/* Role */}
-                                    <p className="text-sm text-muted mt-1">{exp.role}</p>
-
-                                    {/* Team tag with emoji */}
-                                    <div className="mt-4 flex flex-wrap gap-2">
-                                        <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-muted">
-                                            {exp.teamEmoji} {exp.team}
-                                        </span>
-                                    </div>
-
-                                    {/* Skills */}
-                                    <div className="flex flex-wrap gap-2 mt-3">
-                                        {exp.skills.map((skill) => (
-                                            <span
-                                                key={skill}
-                                                className="text-xs px-2.5 py-1 rounded-full border border-accent-cyan/20 text-accent-cyan/80 bg-accent-cyan/5"
-                                            >
-                                                {skill}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })}
+        <section id="experience" className="px-6 py-24 border-t border-line">
+            <div className="max-w-5xl mx-auto grid gap-8 md:grid-cols-[200px_1fr] md:gap-12">
+                <div>
+                    <SectionHeading title="Experience" />
                 </div>
+
+                <ol>
+                    {experiences.map((exp, i) => (
+                        <li
+                            key={exp.company}
+                            className={`grid gap-x-8 gap-y-4 py-10 md:grid-cols-[1fr_160px] ${i > 0 ? "border-t border-line" : "pt-0"}`}
+                        >
+                            <header>
+                                <p className="font-mono text-xs leading-4 tabular-nums text-fg-3">
+                                    {exp.dates} · {exp.location}
+                                </p>
+                                <h3 className="mt-3 text-[22px] leading-7 font-medium text-fg">
+                                    {exp.company}
+                                </h3>
+                                <p className="mt-1 text-[15px] leading-[22px] text-fg-2">
+                                    {exp.role}
+                                    {exp.team && <span className="text-fg-3">, {exp.team}</span>}
+                                </p>
+                            </header>
+
+                            {exp.figure && (
+                                <div className="md:row-span-1">
+                                    <Figure figure={exp.figure} />
+                                </div>
+                            )}
+
+                            <div className="md:col-span-2 space-y-5">
+                                {exp.stints && <Stints stints={exp.stints} />}
+
+                                <ul className="space-y-2 text-[15px] leading-6 text-fg-2">
+                                    {exp.highlights.map((h) => (
+                                        <li key={h} className="grid grid-cols-[16px_1fr]">
+                                            <span className="text-fg-3" aria-hidden>
+                                                –
+                                            </span>
+                                            <span>{h}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs leading-4 text-fg-3">
+                                    <span className="text-fg-2">{exp.path}</span>
+                                    <span>{exp.skills.join(" · ")}</span>
+                                </p>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
             </div>
         </section>
     );

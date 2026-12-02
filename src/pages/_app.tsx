@@ -1,24 +1,25 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import Head from "next/head";
-import { Inter } from "next/font/google";
-import { Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
 
-const inter = Inter({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500"],
+  variable: "--font-sans",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-space",
+  weight: ["400"],
+  variable: "--font-mono",
 });
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <ThemeProvider>
-      <div className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <div className={`${plexSans.variable} ${plexMono.variable} font-sans`}>
         <Head>
           {/* Primary Meta Tags */}
           <title>Eric Qiu — Software Engineer & Computer Engineering Student</title>
@@ -37,7 +38,7 @@ export default function App({ Component, pageProps }: AppProps) {
           <meta name="author" content="Eric Qiu" />
           <meta name="robots" content="index, follow" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <meta name="theme-color" content="#000000" />
+          <meta name="theme-color" content="#0b0d14" />
           <link rel="canonical" href="https://eqiu.dev/" />
 
           {/* Open Graph / Facebook */}

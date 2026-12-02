@@ -10,9 +10,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
-      <div className="section-divider" />
       <ExperienceTimeline />
-      <div className="section-divider" />
       <Contact />
     </>
   );

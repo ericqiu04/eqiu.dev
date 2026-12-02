@@ -9,45 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: {
-          900: '#0a0f1a',
-          800: '#111827',
-          700: '#1e293b',
-        },
-        accent: {
-          cyan: '#22d3ee',
-          violet: '#8b5cf6',
-          blue: '#3b82f6',
-        },
-        muted: '#94a3b8',
+        bg: 'var(--bg)',
+        'bg-deep': 'var(--bg-deep)',
+        surface: 'var(--surface)',
+        raised: 'var(--raised)',
+        fg: 'var(--fg)',
+        'fg-2': 'var(--fg-2)',
+        'fg-3': 'var(--fg-3)',
+        line: 'var(--line)',
+        accent: 'var(--accent)',
+        'accent-ink': 'var(--accent-ink)',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-space)', 'Space Grotesk', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
-      animation: {
-        'fade-in-up': 'fadeInUp 0.7s ease forwards',
-        'fade-in': 'fadeIn 0.6s ease forwards',
-        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
-        'float': 'float 6s ease-in-out infinite',
-      },
-      keyframes: {
-        fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(24px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.5' },
-          '50%': { opacity: '0.9' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

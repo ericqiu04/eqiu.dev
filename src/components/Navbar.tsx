@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { navLinks } from "@/data/socials";
 import { useTheme } from "@/context/ThemeContext";
-import { FiSun, FiMoon } from "react-icons/fi";
+import { FiSun, FiMoon, FiMenu, FiX } from "react-icons/fi";
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
@@ -9,12 +9,12 @@ export default function Navbar() {
     const { theme, toggle } = useTheme();
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 40);
+        const onScroll = () => setScrolled(window.scrollY > 8);
+        onScroll();
         window.addEventListener("scroll", onScroll);
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    // Close menu on resize to desktop
     useEffect(() => {
         const onResize = () => {
             if (window.innerWidth >= 768) setMenuOpen(false);
@@ -23,101 +23,63 @@ export default function Navbar() {
         return () => window.removeEventListener("resize", onResize);
     }, []);
 
-    // Lock body scroll when menu open
-    useEffect(() => {
-        document.body.style.overflow = menuOpen ? "hidden" : "";
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, [menuOpen]);
+    const solid = scrolled || menuOpen;
+    const ThemeIcon = theme === "dark" ? FiSun : FiMoon;
 
     return (
         <nav
-            className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled || menuOpen ? "nav-glass py-3" : "py-5"
+            className={`fixed top-0 inset-x-0 z-50 border-b transition-colors duration-150 ${solid ? "bg-bg border-line" : "bg-transparent border-transparent"
                 }`}
         >
-            <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-                <a
-                    href="#"
-                    className="font-heading text-lg font-bold tracking-tight gradient-text"
-                >
-                    EQ
+            <div className="px-6"><div className="max-w-5xl mx-auto h-16 flex items-center justify-between">
+                <a href="#" className="text-base font-medium text-fg">
+                    Eric Qiu
                 </a>
 
-                {/* Desktop links + theme toggle */}
-                <div className="hidden md:flex items-center gap-6">
-                    {navLinks.map((l) => (
-                        <a
-                            key={l.href}
-                            href={l.href}
-                            className="text-sm text-muted hover:text-accent-cyan transition-colors"
-                        >
-                            {l.label}
-                        </a>
-                    ))}
+                <div className="flex items-center gap-1">
+                    <div className="hidden md:flex items-center gap-1 mr-2">
+                        {navLinks.map((l) => (
+                            <a
+                                key={l.href}
+                                href={l.href}
+                                className="h-8 px-3 inline-flex items-center rounded-lg text-sm text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150"
+                            >
+                                {l.label}
+                            </a>
+                        ))}
+                    </div>
                     <button
                         onClick={toggle}
-                        aria-label="Toggle theme"
-                        className="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] hover:border-[var(--accent-cyan)] transition-all duration-200"
+                        aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+                        className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150"
                     >
-                        {theme === "dark" ? <FiSun size={16} /> : <FiMoon size={16} />}
+                        <ThemeIcon size={16} className="icon" />
                     </button>
-                </div>
-
-                {/* Mobile: theme toggle + hamburger */}
-                <div className="flex md:hidden items-center gap-3">
                     <button
-                        onClick={toggle}
-                        aria-label="Toggle theme"
-                        className="w-8 h-8 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-all duration-200"
-                    >
-                        {theme === "dark" ? <FiSun size={14} /> : <FiMoon size={14} />}
-                    </button>
-
-                    {/* Hamburger button */}
-                    <button
-                        className="relative w-8 h-8 flex flex-col items-center justify-center gap-1.5"
+                        className="md:hidden w-8 h-8 rounded-lg inline-flex items-center justify-center text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150"
                         onClick={() => setMenuOpen((v) => !v)}
-                        aria-label="Toggle menu"
+                        aria-label="Menu"
                         aria-expanded={menuOpen}
                     >
-                        <span
-                            className={`block w-5 h-0.5 rounded transition-all duration-300 origin-center ${menuOpen ? "rotate-45 translate-y-[8px]" : ""
-                                }`}
-                            style={{ background: "var(--text-primary)" }}
-                        />
-                        <span
-                            className={`block w-5 h-0.5 rounded transition-all duration-300 ${menuOpen ? "opacity-0 scale-0" : ""
-                                }`}
-                            style={{ background: "var(--text-primary)" }}
-                        />
-                        <span
-                            className={`block w-5 h-0.5 rounded transition-all duration-300 origin-center ${menuOpen ? "-rotate-45 -translate-y-[8px]" : ""
-                                }`}
-                            style={{ background: "var(--text-primary)" }}
-                        />
+                        {menuOpen ? <FiX size={16} className="icon" /> : <FiMenu size={16} className="icon" />}
                     </button>
                 </div>
-            </div>
+            </div></div>
 
-            {/* Mobile menu */}
-            <div
-                className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${menuOpen ? "max-h-60 opacity-100" : "max-h-0 opacity-0"
-                    }`}
-            >
-                <div className="px-6 pt-4 pb-6 flex flex-col gap-4">
+            {menuOpen && (
+                <div className="md:hidden border-t border-line px-4 py-2">
                     {navLinks.map((l) => (
                         <a
                             key={l.href}
                             href={l.href}
                             onClick={() => setMenuOpen(false)}
-                            className="text-lg text-muted hover:text-accent-cyan transition-colors"
+                            className="flex h-11 items-center px-2 rounded-lg text-[15px] text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150"
                         >
                             {l.label}
                         </a>
                     ))}
                 </div>
-            </div>
+            )}
         </nav>
     );
 }
