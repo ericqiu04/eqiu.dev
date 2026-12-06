@@ -24,7 +24,7 @@ export const experiences: Experience[] = [
         company: "Carta",
         role: "Full Stack Engineer",
         team: "Finance Automation",
-        dates: "May 2026 – Now",
+        dates: "May 2026 – Present",
         location: "Waterloo, ON",
         path: "~/carta/finance-automation",
         highlights: [
@@ -36,7 +36,7 @@ export const experiences: Experience[] = [
         skills: ["React", "Python", "Django", "Snowflake", "Kubernetes"],
         stints: [
             { label: "Intern, returning", when: "Jan 2027" },
-            { label: "Part-time", when: "Now", current: true },
+            { label: "Part-time", when: "Present", current: true },
             { label: "Intern", when: "May – Aug 2026" },
         ],
     },

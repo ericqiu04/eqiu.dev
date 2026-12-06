@@ -36,7 +36,7 @@ export default function About() {
                             <dd className="text-fg-2">
                                 <span className="text-fg">University of Waterloo</span>, Bachelor of
                                 Computer Engineering, Honors
-                                <span className="font-mono text-xs text-fg-3"> · Sep 2022 – Now</span>
+                                <span className="font-mono text-xs text-fg-3"> · Sep 2023 – Present</span>
                             </dd>
                         </div>
                         {skillGroups.map((g) => (
